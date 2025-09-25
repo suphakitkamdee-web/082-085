@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>แบบประเมินสุขภาพ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f0f8ff;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav {
+      background-color: #ffffff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+    }
+
+     .logo {
+      font-weight: bold;
+      font-size: 20px;
+      color: #0077b6;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #0288d1;
+    }
+
+    header {
+      background-color: #2196f3;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(3, 169, 244, 0.15);
+    }
+
+    h2 {
+      color: #2196f3;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, select {
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #03a9f4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0288d1;
+    }
+
+    .result {
+      background-color: #e3f2fd;
+      border-left: 5px solid #2196f3;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+      white-space: pre-line;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      background-color: #03a9f4;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(3, 169, 244, 0.3);
+      transition: background-color 0.3s ease;
+    }
+
+    .back:hover {
+      background-color: #0277bd;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="logo">การพัฒนาเว็บไซต์ให้ความรู้เกี่ยวกับโรคไม่ติดต่อเรื้อรัง(NCDs)</div>
+    <nav>
+      <a href="page2.html">หน้าแรก</a>
+      <a href="ncds.html">ความรู้ NCDs</a>
+      <a href="tips.html">เคล็ดลับสุขภาพ</a>
+      <a href="assessment.html">แบบประเมินสุขภาพ</a>
+       <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+  </header>
+
+  <header>
+    <h1>แบบประเมินสุขภาพเบื้องต้น</h1>
+  </header>
+
+ <section>
+  <h2>แบบประเมินพฤติกรรมเสี่ยงโรค NCDs</h2>
+  <form id="ncdForm">
+    <label>1. คุณสูบบุหรี่หรือไม่?</label>
+    <select id="smoke">
+      <option value="0">ไม่สูบ</option>
+      <option value="1">สูบนานๆ ครั้ง</option>
+      <option value="2">สูบประจำ</option>
+    </select>
+
+    <label>2. คุณออกกำลังกายสม่ำเสมอหรือไม่?</label>
+    <select id="exercise">
+      <option value="0">ออก ≥ 150 นาที/สัปดาห์</option>
+      <option value="1">ออกน้อยกว่า 150 นาที/สัปดาห์</option>
+      <option value="2">ไม่ออกเลย</option>
+    </select>
+
+    <label>3. คุณดื่มแอลกอฮอล์หรือไม่?</label>
+    <select id="alcohol">
+      <option value="0">ไม่ดื่ม</option>
+      <option value="1">ดื่มนานๆ ครั้ง</option>
+      <option value="2">ดื่มเป็นประจำ</option>
+    </select>
+
+    <button type="button" onclick="evaluateNCD()">ประเมินความเสี่ยง</button>
+    <div class="result" id="ncdResult"></div>
+  </form>
+</section>
+
+<section>
+  <h2>คำนวณค่าดัชนีมวลกาย (BMI)</h2>
+  <form id="bmiForm">
+    <label>น้ำหนัก (กิโลกรัม)</label>
+    <input type="number" id="weight" required />
+
+    <label>ส่วนสูง (เซนติเมตร)</label>
+    <input type="number" id="height" required />
+
+    <button type="button" onclick="calculateBMI()">คำนวณ BMI</button>
+    <div class="result" id="bmiResult"></div>
+  </form>
+</section>
+
+<style>
+  section {
+    margin: 20px auto;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #f0f8ff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  label, select, input {
+    display: block;
+    margin: 10px 0;
+    font-size: 16px;
+    width: 100%;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #0e8df1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .result {
+    margin-top: 15px;
+    font-weight: bold;
+    white-space: pre-line;
+    color: #333;
+  }
+</style>
+
+<script>
+  function evaluateNCD() {
+    const smoke = parseInt(document.getElementById('smoke').value);
+    const exercise = parseInt(document.getElementById('exercise').value);
+    const alcohol = parseInt(document.getElementById('alcohol').value);
+
+    // คำนวณคะแนนรวม
+    const totalScore = smoke + exercise + alcohol;
+
+    let message = "";
+    if (totalScore === 0) {
+      message = "🎉 ไม่มีพฤติกรรมเสี่ยง ควรรักษาพฤติกรรมดีๆ ไว้";
+    } else if (totalScore <= 2) {
+      message = "⚠️ ความเสี่ยงต่ำ แนะนำปรับพฤติกรรมบางอย่าง เช่น เพิ่มการออกกำลังกาย";
+    } else if (totalScore <= 4) {
+      message = "❗ ความเสี่ยงปานกลาง ควรเริ่มปรับพฤติกรรมทันที เพื่อลดโอกาสเกิดโรค";
+    } else {
+      message = "🚨 ความเสี่ยงสูงมาก! ควรปรึกษาแพทย์และปรับพฤติกรรมอย่างเร่งด่วน";
+    }
+
+    document.getElementById('ncdResult').innerText = message;
+  }
+
+  function calculateBMI() {
+    const weight = parseFloat(document.getElementById('weight').value);
+    const heightCm = parseFloat(document.getElementById('height').value);
+
+    // ตรวจสอบค่าที่ป้อนเข้ามา
+    if (!weight || !heightCm || weight <= 0 || heightCm <= 0) {
+      document.getElementById('bmiResult').innerText = "⚠️ กรุณากรอกน้ำหนักและส่วนสูงให้ถูกต้อง";
+      return;
+    }
+
+    // แปลง cm → m
+    const heightM = heightCm / 100;
+
+    // สูตร BMI
+    const bmi = weight / (heightM * heightM);
+
+    // เกณฑ์ WHO และ Asia-Pacific (คนเอเชีย)
+    let category = "";
+    if (bmi < 18.5) {
+      category = "น้ำหนักต่ำกว่าเกณฑ์ (ผอม)";
+    } else if (bmi < 23) {
+      category = "น้ำหนักปกติ";
+    } else if (bmi < 25) {
+      category = "น้ำหนักเกิน";
+    } else if (bmi < 30) {
+      category = "อ้วนระดับ 1";
+    } else {
+      category = "อ้วนระดับ 2";
+    }
+
+    let advice = "";
+    switch (category) {
+      case "น้ำหนักต่ำกว่าเกณฑ์ (ผอม)":
+        advice = "ควรรับประทานอาหารให้ครบ 5 หมู่ และออกกำลังกายเพื่อเสริมกล้ามเนื้อ";
+        break;
+      case "น้ำหนักปกติ":
+        advice = "รักษาน้ำหนักให้อยู่ในเกณฑ์ และออกกำลังกายสม่ำเสมอ";
+        break;
+      case "น้ำหนักเกิน":
+        advice = "ควรควบคุมอาหาร ลดของหวาน มัน เค็ม และออกกำลังกายเพิ่ม";
+        break;
+      case "อ้วนระดับ 1":
+        advice = "ปรับพฤติกรรมการกินอย่างจริงจัง และเพิ่มการเผาผลาญพลังงาน";
+        break;
+      case "อ้วนระดับ 2":
+        advice = "ควรปรึกษาแพทย์เพื่อรับคำแนะนำการลดน้ำหนักอย่างปลอดภัย";
+        break;
+    }
+
+    document.getElementById('bmiResult').innerText =
+      `ค่าดัชนีมวลกาย (BMI): ${bmi.toFixed(2)}\n` +
+      `เกณฑ์: ${category}\n` +
+      `คำแนะนำ: ${advice}`;
+  }
+</script>
+
+
+
+   <div style="text-align: center; margin-bottom: 50px;">
+    <a class="back" href="page2.html">← กลับหน้าแรก</a>
+  </div>
+
+</body>
+</html>

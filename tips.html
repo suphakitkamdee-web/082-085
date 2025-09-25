@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เคล็ดลับสุขภาพ - ป้องกันโรค NCDs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Prompt', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #caf0f8);
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    .nav {
+      background-color: #ffffff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+      color: #0077b6;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #0096c7;
+    }
+
+    header {
+      background: linear-gradient(to right, #2196f3, #2196f3);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .tip {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .tip.show {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s ease;
+    }
+
+    .tip i {
+      font-size: 28px;
+      color: #0077b6;
+      margin-right: 20px;
+      margin-top: 5px;
+    }
+
+    .tip-content {
+      flex: 1;
+    }
+
+    .tip-title {
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #023e8a;
+    }
+
+    .tip p {
+      margin: 4px 0;
+      line-height: 1.6;
+    }
+
+    a.back-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 28px;
+      background-color: #2196f3;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 119, 182, 0.4);
+      transition: background-color 0.3s ease, transform 0.2s;
+    }
+
+    a.back-button:hover {
+      background-color: #2196f3;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      background-color: #2196f3;
+      color: white;
+      padding: 20px 10px;
+      font-size: 14px;
+    }
+
+    section a {
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        margin: 8px 10px;
+      }
+      header h1 {
+        font-size: 26px;
+      }
+      .tip {
+        flex-direction: column;
+      }
+      .tip i {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav">
+    <div class="logo">การพัฒนาเว็บไซต์ให้ความรู้เกี่ยวกับโรคไม่ติดต่อเรื้อรัง(NCDs)</div>
+    <nav>
+      <a href="page2.html">หน้าแรก</a>
+      <a href="ncds.html">ความรู้ NCDs</a>
+      <a href="tips.html">เคล็ดลับสุขภาพ</a>
+      <a href="assessment.html">แบบประเมินสุขภาพ</a>
+       <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+  </div>
+
+  <header>
+    <h1>เคล็ดลับสุขภาพ</h1>
+    <p>ดูแลตัวเองให้แข็งแรงในทุกวัน</p>
+  </header>
+
+  <section>
+
+    <!-- 1. อาหารเพื่อสุขภาพ -->
+<a href="https://www.thaihealth.or.th/?p=230706" target="_blank" class="tip">
+  <i class="fas fa-apple-alt"></i>
+  <div class="tip-content">
+    <div class="tip-title">1. อาหารเพื่อสุขภาพ</div>
+    <p>เลือกกินอาหารครบ 5 หมู่ เน้นผักผลไม้สด ธัญพืชไม่ขัดสี โปรตีนไขมันต่ำ</p>
+    <p>ลดการบริโภคอาหารแปรรูป น้ำตาล ไขมันทรานส์ และโซเดียม</p>
+    
+  </div>
+</a>
+
+<!-- 2. การออกกำลังกายที่เหมาะสม -->
+<a href="https://www.si.mahidol.ac.th/th/healthdetail.asp?aid=398" target="_blank" class="tip">
+  <i class="fas fa-person-running"></i>
+  <div class="tip-content">
+    <div class="tip-title">2. การออกกำลังกายที่เหมาะสม</div>
+    <p>เคลื่อนไหวร่างกายทุกวัน วันละ 30 นาที อย่างน้อย 5 วัน/สัปดาห์</p>
+    <p>กิจกรรมแนะนำ เช่น เดินเร็ว โยคะ ว่ายน้ำ หรือปั่นจักรยาน</p>
+  </div>
+</a>
+
+<!-- 3. การจัดการความเครียด -->
+<a href="https://www.phyathai.com/th/article/simple-ways-to-manage-stress-that-you-can-do-yourself-ptp?srsltid=AfmBOooCEhJoPN1XajT2AxEvIqNsuuN0MAKAn9xoxE-E5SCzI5LFtVCO" target="_blank" class="tip">
+  <i class="fas fa-brain"></i>
+  <div class="tip-content">
+    <div class="tip-title">3. การจัดการความเครียด</div>
+    <p>ความเครียดสะสมทำให้เกิดโรคเรื้อรังได้</p>
+    <p>แนะนำให้ฝึกสมาธิ พักผ่อนให้พอ หรือพูดคุยกับคนรอบข้าง</p>
+  </div>
+</a>
+
+<!-- 4. การนอนหลับที่ดี -->
+<a href="https://w1.med.cmu.ac.th/otolaryngology/km/sleep-hygiene/" target="_blank" class="tip">
+  <i class="fas fa-bed"></i>
+  <div class="tip-content">
+    <div class="tip-title">4. การนอนหลับที่ดี</div>
+    <p>นอนหลับวันละ 7–8 ชั่วโมง และนอนให้ตรงเวลา</p>
+    <p>งดใช้หน้าจอใกล้เวลานอน และจัดห้องให้น่านอน</p>
+  </div>
+</a>
+
+<!-- 5. หลีกเลี่ยงบุหรี่และแอลกอฮอล์ -->
+<a href="https://www.sanook.com/health/11577/" target="_blank" class="tip">
+  <i class="fas fa-ban-smoking"></i>
+  <div class="tip-content">
+    <div class="tip-title">5. หลีกเลี่ยงบุหรี่และแอลกอฮอล์</div>
+    <p>งดบุหรี่และจำกัดแอลกอฮอล์ ช่วยลดความเสี่ยงโรคหัวใจ มะเร็ง และถุงลมโป่งพอง</p>
+    <p>ส่งเสริมสุขภาพโดยรวมและคุณภาพชีวิต</p>
+  </div>
+</a>
+
+    <div style="text-align: center;">
+      <a href="page2.html" class="back-button">← กลับหน้าแรก</a>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2025 โครงการ Healthy Life | จัดทำเพื่อให้ความรู้แก่เยาวชนไทย
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    document.querySelectorAll('.tip').forEach(tip => {
+      observer.observe(tip);
+    });
+  </script>
+
+</body>
+</html>
